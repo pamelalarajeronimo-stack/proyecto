@@ -1,0 +1,125 @@
+:root {
+    --bg: #05050a;           /* Negro muy profundo */
+    --card: #0f0a18;         /* Negro con matiz morado */
+    --morado: #bc13fe;       /* Morado neón brillante */
+    --morado-glow: rgba(188, 19, 254, 0.4);
+    --texto: #f1e9ff;
+    --borde: rgba(188, 19, 254, 0.2);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--texto);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-contenedor {
+    width: 90%;
+    max-width: 450px;
+    background: var(--card);
+    padding: 30px;
+    border-radius: 24px;
+    border: 1px solid var(--borde);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 10px var(--morado-glow);
+}
+
+/* Navegación */
+.menu-nav {
+    display: flex;
+    gap: 10px;
+    background: #1a1426;
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.nav-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #8b7ca1;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-btn.activo {
+    background: var(--morado);
+    color: white;
+    box-shadow: 0 0 15px var(--morado-glow);
+}
+
+/* Formulario */
+h2 { color: var(--morado); font-size: 1.2rem; margin-bottom: 20px; text-align: center; text-shadow: 0 0 8px var(--morado-glow); }
+label { display: block; font-size: 0.75rem; color: #a194b8; margin-bottom: 5px; text-transform: uppercase; }
+
+input {
+    width: 100%;
+    background: #1a1426;
+    border: 1px solid #362d48;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+input:focus { outline: none; border-color: var(--morado); box-shadow: 0 0 10px var(--morado-glow); }
+
+.grid-unidades { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+/* Botones */
+.botones { display: grid; grid-template-columns: 3fr 1fr; gap: 10px; }
+.btn-primario {
+    background: linear-gradient(135deg, #8a2be2, var(--morado));
+    border: none;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px var(--morado-glow);
+}
+
+.btn-primario:hover { transform: translateY(-2px); box-shadow: 0 6px 15px var(--morado-glow); }
+
+.btn-secundario {
+    background: #1e142e;
+    border: 1px solid #362d48;
+    color: #a194b8;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* Resultados */
+.resultados { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+input[readonly] { 
+    background: rgba(188, 19, 254, 0.05); 
+    border-color: var(--borde); 
+    color: var(--morado); 
+    text-align: center;
+    font-weight: bold;
+}
+
+.caja-resultado {
+    background: rgba(188, 19, 254, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--morado);
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 1px dashed var(--morado);
+    text-shadow: 0 0 10px var(--morado-glow);
+}
+
+.oculto { display: none; }
+.tasa-info { font-size: 0.7rem; text-align: center; color: #5e527a; margin-top: 10px; }

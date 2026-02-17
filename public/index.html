@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Dashboard - Node.js</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-contenedor">
+        <nav class="menu-nav">
+            <button id="btnNavCalif" class="nav-btn activo">
+                <i class="fa-solid fa-graduation-cap"></i> Notas
+            </button>
+            <button id="btnNavConversion" class="nav-btn">
+                <i class="fa-solid fa-coins"></i> Moneda
+            </button>
+        </nav>
+
+        <div id="moduloCalif" class="modulo">
+            <h2><i class="fa-solid fa-chart-simple"></i> Registro Académico</h2>
+            
+            <div class="input-group">
+                <label>Nombre del Alumno</label>
+                <input type="text" id="nombre" placeholder="Nombre completo...">
+            </div>
+
+            <div class="grid-unidades">
+                <div>
+                    <label>U1</label>
+                    <input type="number" id="unidad1" placeholder="0.0">
+                </div>
+                <div>
+                    <label>U2</label>
+                    <input type="number" id="unidad2" placeholder="0.0">
+                </div>
+                <div>
+                    <label>U3</label>
+                    <input type="number" id="unidad3" placeholder="0.0">
+                </div>
+            </div>
+
+            <div class="botones">
+                <button id="btnCalcular" class="btn-primario">Procesar Datos</button>
+                <button id="btnLimpiar" class="btn-secundario"><i class="fa-solid fa-broom"></i></button>
+            </div>
+
+            <div class="resultados">
+                <div class="res-box">
+                    <label>Promedio</label>
+                    <input type="text" id="promedio" readonly value="---">
+                </div>
+                <div class="res-box">
+                    <label>Estatus</label>
+                    <input type="text" id="estatus" readonly value="---">
+                </div>
+            </div>
+        </div>
+
+        <div id="moduloConversion" class="modulo oculto">
+            <h2><i class="fa-solid fa-money-bill-transfer"></i> Divisas FX</h2>
+            
+            <label>Monto en Pesos (MXN)</label>
+            <input type="number" id="montoPesos" placeholder="$ 0.00">
+
+            <button id="btnConvertir" class="btn-primario">Calcular Conversión</button>
+
+            <div id="resultadoConversion" class="caja-resultado">
+                Esperando monto...
+            </div>
+            
+            <p class="tasa-info">Tasa de cambio: 17.00 MXN/USD</p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
